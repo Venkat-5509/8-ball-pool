@@ -1,0 +1,39 @@
+/* Mobile-first styling for 8-Ball Pool */
+:root{
+  --bg:#09121a;
+  --felt:#0b6b3a;
+  --rail:#4b2e18;
+  --pocket:#0b0b0b;
+  --accent:#ffd166;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial}
+body{background:linear-gradient(180deg,#031017,#071724);color:#fff;padding:12px}
+.ui{max-width:980px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.title{font-weight:700;font-size:18px}
+.controls{display:flex;gap:8px}
+.btn{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.06));border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;color:#fff;font-weight:600}
+.info{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:13px;color:#dfeff6}
+.power-control{display:flex;align-items:center;gap:10px;margin-left:10px}
+.power-control input[type="range"]{width:140px}
+.power-meta{display:flex;flex-direction:column;align-items:flex-start;font-size:12px;color:#dfeff6}
+.presets{display:flex;gap:6px;margin-bottom:4px}
+.pow-btn{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px;color:#fff;font-weight:600;font-size:12px}
+.pow-btn.active{background:linear-gradient(90deg,#ffd166,#ffba5c);color:#1b1408}
+.power-label{color:#cfeff8}
+.canvas-wrap{display:flex;justify-content:center;align-items:center;padding:6px;background:linear-gradient(180deg,#07120f,#0a1b1a);border-radius:14px;margin:6px auto;max-width:980px}
+#table{width:100%;max-width:920px;height:calc(min(92vw,760px) * 0.6);border-radius:16px;display:block}
+.overlay{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.legend{font-size:12px;color:#b7dfe9;text-align:center;margin-top:8px}
+
+/* Responsive tweaks */
+@media(min-width:900px){
+  #table{height:calc(min(66vw,720px) * 0.55)}
+}
+
+/* simple 3D cues via shadow under canvas */
+.canvas-wrap{box-shadow: 0 18px 50px rgba(2,6,23,0.6), inset 0 6px 24px rgba(255,255,255,0.02);padding:18px}
+
+/* small helper for touchscreen indicator */
+.touch-dot{position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.14);transform:translate(-50%,-50%);pointer-events:none}

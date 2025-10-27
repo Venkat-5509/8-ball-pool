@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>8-Ball Pool — 3D Visual (Mobile)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ui">
+    <div class="topbar">
+      <div class="title">8‑Ball Pool</div>
+      <div class="controls">
+        <button id="newGame" class="btn">New Game</button>
+        <button id="placeCue" class="btn">Ball-in-hand</button>
+        <div class="power-control">
+          <label for="powerSlider" class="sr-only">Shot power</label>
+          <input id="powerSlider" type="range" min="0.6" max="1.8" step="0.1" value="1">
+          <div class="power-meta">
+            <div class="presets">
+              <button class="pow-btn" data-val="0.7">Low</button>
+              <button class="pow-btn active" data-val="1">Med</button>
+              <button class="pow-btn" data-val="1.5">High</button>
+            </div>
+            <div class="power-label">Power: <span id="powerValue">100%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="turn" id="turn">Player 1's turn • Solids: — • Stripes: —</div>
+      <div class="score" id="score">P1: 0 • P2: 0</div>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="table"></canvas>
+    <div id="overlay" class="overlay"></div>
+  </div>
+
+  <div class="legend">
+    Drag from cue ball to aim. Release to shoot. Use "Ball-in-hand" after a foul to place the cue anywhere.
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
